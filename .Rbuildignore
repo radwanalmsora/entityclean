@@ -1,0 +1,14 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^\.github$
+^LICENSE\.md$
+^cran-comments\.md$
+^CONTRIBUTING\.md$
+^CODE_OF_CONDUCT\.md$
+^README\.Rmd$
+^\.gitignore$
+^codemeta\.json$
+^_pkgdown\.yml$
+^docs$
+^doc$
+^Meta$
