@@ -1,1 +1,76 @@
+# Builds the CRAN-ready source tarball (.tar.gz) and uploads it as an artifact.
+# Run manually: Actions tab -> "build-cran-tarball" -> Run workflow.
+name: build-cran-tarball
 
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-pandoc@v2
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::roxygen2 any::rcmdcheck
+          needs: check
+
+      - name: Generate documentation (man/ and NAMESPACE)
+        run: roxygen2::roxygenise()
+        shell: Rscript {0}
+
+      - name: Build tarball (R CMD build)
+        run: |
+          mkdir -p dist
+          R CMD build .
+          mv *.tar.gz dist/
+          ls -la dist
+
+      - name: Run R CMD check --as-cran
+        id: check
+        continue-on-error: true
+        run: |
+          cd dist
+          R CMD check --as-cran *.tar.gz
+
+      - name: Upload tarball for CRAN
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: entityclean-cran-tarball
+          path: dist/*.tar.gz
+
+      - name: Upload check results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-results
+          path: dist/*.Rcheck/00check.log
+          if-no-files-found: ignore
+
+      - name: Upload generated docs (commit these to the repo)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: generated-man-and-namespace
+          path: |
+            man
+            NAMESPACE
+
+      - name: Attach tarball to release (tag builds only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.tar.gz
