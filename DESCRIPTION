@@ -14,8 +14,8 @@ Description: Cleans and standardizes messy real-world business contact data
     addresses are cleaned and validated. The package has no dependencies
     beyond base R.
 License: MIT + file LICENSE
-URL: https://github.com/yourname/entityclean
-BugReports: https://github.com/yourname/entityclean/issues
+URL: https://github.com/radwanalmsora/entityclean
+BugReports: https://github.com/radwanalmsora/entityclean/issues
 Depends: R (>= 3.5.0)
 Imports: utils
 Suggests: knitr, rmarkdown, testthat (>= 3.0.0)
