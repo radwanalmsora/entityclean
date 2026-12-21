@@ -1,7 +1,7 @@
 # entityclean
 
 <!-- badges: start -->
-[![R-CMD-check](https://github.com/radwanalmsora/entityclean/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/yourname/entityclean/actions/workflows/R-CMD-check.yaml)
+[![R-CMD-check](https://github.com/radwanalmsora/entityclean/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/radwanalmsora/entityclean/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 Clean, standardize, validate and parse messy business contact data for
